@@ -1,11 +1,14 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
-import { readCartProductIds, writeCartProductIds } from './cart-provider.logic'
+import { readCartProductIds, readCartQuantities, writeCartProductIds, writeCartQuantities } from './cart-provider.logic'
 
 interface CartContextValue {
   productIds: string[]
   productCount: number
+  quantities: Record<string, number>
   addProduct: (productId: string) => void
   removeProduct: (productId: string) => void
+  incrementProduct: (productId: string) => void
+  decrementProduct: (productId: string) => void
   clearCart: () => void
   isAddDialogOpen: boolean
   lastAddedProductId: string | null
@@ -21,21 +24,37 @@ interface CartProviderProps {
 
 export function CartProvider({ children }: CartProviderProps) {
   const [productIds, setProductIds] = useState<string[]>(readCartProductIds)
+  const [quantities, setQuantities] = useState<Record<string, number>>(readCartQuantities)
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false)
   const [lastAddedProductId, setLastAddedProductId] = useState<string | null>(null)
   const [dialogDismissalVersion, setDialogDismissalVersion] = useState(0)
 
   useEffect(() => writeCartProductIds(productIds), [productIds])
+  useEffect(() => writeCartQuantities(quantities), [quantities])
 
   const addProduct = useCallback((productId: string) => {
     setProductIds((current) => current.includes(productId) ? current : [...current, productId])
+    setQuantities((current) => productId in current ? current : { ...current, [productId]: 1 })
     setLastAddedProductId(productId)
     setIsAddDialogOpen(true)
   }, [])
   const removeProduct = useCallback((productId: string) => {
     setProductIds((current) => current.filter((id) => id !== productId))
+    setQuantities((current) => {
+      const { [productId]: _removed, ...remaining } = current
+      return remaining
+    })
   }, [])
-  const clearCart = useCallback(() => setProductIds([]), [])
+  const incrementProduct = useCallback((productId: string) => {
+    setQuantities((current) => ({ ...current, [productId]: (current[productId] ?? 1) + 1 }))
+  }, [])
+  const decrementProduct = useCallback((productId: string) => {
+    setQuantities((current) => ({ ...current, [productId]: Math.max(1, (current[productId] ?? 1) - 1) }))
+  }, [])
+  const clearCart = useCallback(() => {
+    setProductIds([])
+    setQuantities({})
+  }, [])
   const closeAddedToCartDialog = useCallback(() => {
     setIsAddDialogOpen(false)
     setDialogDismissalVersion((version) => version + 1)
@@ -43,15 +62,18 @@ export function CartProvider({ children }: CartProviderProps) {
 
   const value = useMemo(() => ({
     productIds,
-    productCount: productIds.length,
+    productCount: productIds.reduce((total, id) => total + (quantities[id] ?? 1), 0),
+    quantities,
     addProduct,
     removeProduct,
+    incrementProduct,
+    decrementProduct,
     clearCart,
     isAddDialogOpen,
     lastAddedProductId,
     dialogDismissalVersion,
     closeAddedToCartDialog,
-  }), [productIds, addProduct, removeProduct, clearCart, isAddDialogOpen, lastAddedProductId, dialogDismissalVersion, closeAddedToCartDialog])
+  }), [productIds, quantities, addProduct, removeProduct, incrementProduct, decrementProduct, clearCart, isAddDialogOpen, lastAddedProductId, dialogDismissalVersion, closeAddedToCartDialog])
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }

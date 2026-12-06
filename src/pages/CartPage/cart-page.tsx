@@ -13,11 +13,11 @@ import { formatProductPrice, getCartTotal } from './cart-page.logic'
 import styles from './cart-page.module.scss'
 
 function CartPage() {
-  const { productIds, removeProduct } = useCart()
+  const { productIds, quantities, productCount, removeProduct, incrementProduct, decrementProduct } = useCart()
   const [products, setProducts] = useState<CartProduct[]>([])
   const [isLoading, setIsLoading] = useState(productIds.length > 0)
   const [hasError, setHasError] = useState(false)
-  const total = useMemo(() => getCartTotal(products), [products])
+  const total = useMemo(() => getCartTotal(products, quantities), [products, quantities])
 
   useEffect(() => {
     if (productIds.length === 0) {
@@ -61,13 +61,20 @@ function CartPage() {
         <div className={styles.layout}>
           <section className={styles.items} aria-label="Cart products">
             {products.map((product) => (
-              <CartCard key={product.id} product={product} onRemove={removeProduct} />
+              <CartCard
+                key={product.id}
+                product={product}
+                quantity={quantities[product.id] ?? 1}
+                onRemove={removeProduct}
+                onIncrease={incrementProduct}
+                onDecrease={decrementProduct}
+              />
             ))}
           </section>
           <aside className={styles.checkout} aria-label="Checkout summary">
             <h2 className={styles.checkoutTitle}>Checkout</h2>
             <p className={styles.productCount}>
-              Products <span>{products.length}</span>
+              Products <span>{productCount}</span>
             </p>
             <p className={styles.total}>
               Total <strong>{formatProductPrice(total)}</strong>
