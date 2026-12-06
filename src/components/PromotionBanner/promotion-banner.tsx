@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import Button from '../Button/button'
 import {
   fetchPromotions,
   getPanelWidth,
@@ -8,6 +10,7 @@ import {
 import styles from './promotion-banner.module.scss'
 
 function PromotionBanner() {
+  const navigate = useNavigate()
   const [promotions, setPromotions] = useState<Promotion[]>([])
   const [selectedIndex, setSelectedIndex] = useState(0)
   const [isLoading, setIsLoading] = useState(true)
@@ -54,14 +57,20 @@ function PromotionBanner() {
             style={{ flexBasis: getPanelWidth(index, promotions.length, selectedIndex) }}
             aria-label={`${promotion.title}${isSelected ? ', selected promotion' : ', show promotion'}`}
             aria-pressed={isSelected}
-            onClick={() => setSelectedIndex(index)}
+            onClick={() => {
+              if (isSelected) {
+                navigate(`/promotions/${promotion.id}`)
+                return
+              }
+              setSelectedIndex(index)
+            }}
           >
             <img className={styles.image} src={promotion.imageUrl} alt="" />
             <span className={styles.scrim} />
             <span className={styles.details}>
               <span className={styles.title}>{promotion.title}</span>
               <span className={styles.subtitle}>{promotion.subtitle}</span>
-              <span className={styles.action}>{promotion.buttonText}</span>
+              <Button as="span">{promotion.buttonText}</Button>
             </span>
           </button>
         )
