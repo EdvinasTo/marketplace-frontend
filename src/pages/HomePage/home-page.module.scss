@@ -6,15 +6,6 @@
 	background: var(--page-background);
 }
 
-.header {
-	display: flex;
-	min-height: 52px;
-	align-items: center;
-	justify-content: space-between;
-	gap: 24px;
-	margin-bottom: clamp(40px, 8vh, 84px);
-}
-
 .intro {
 	margin-bottom: 24px;
 }
@@ -24,17 +15,8 @@
 	font-size: clamp(28px, 4vw, 44px);
 }
 
-.message {
-	margin: 0;
-	color: var(--page-muted);
-	font-size: 14px;
-}
-
 @media (max-width: 640px) {
 	.page {
 		padding-top: 20px;
-	}
-	.header {
-		margin-bottom: 44px;
 	}
 }

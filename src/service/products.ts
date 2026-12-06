@@ -52,6 +52,14 @@ export async function fetchShowcaseProducts(kind: ProductShowcaseKind, signal?: 
   return data.items
 }
 
+export async function searchProducts(search: string, signal?: AbortSignal) {
+  const { data } = await api.get<ProductPageResponse>('/products', {
+    params: { search, page: 1, limit: 5, sort: 'name', direction: 'asc' },
+    signal,
+  })
+  return data.items
+}
+
 export async function fetchStoreProducts(query: ProductListQuery, signal?: AbortSignal) {
   const params = new URLSearchParams({
     page: String(query.page),

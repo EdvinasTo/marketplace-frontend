@@ -6,15 +6,6 @@
 	background: linear-gradient(180deg, #2d0e6e 0%, #4618ac 100%);
 }
 
-.header {
-	display: flex;
-	min-height: 52px;
-	align-items: center;
-	justify-content: space-between;
-	gap: 24px;
-	margin-bottom: clamp(36px, 7vh, 76px);
-}
-
 .statePage {
 	display: flex;
 	min-height: 100vh;
@@ -35,10 +26,6 @@
 @media (max-width: 760px) {
 	.page {
 		padding-top: 20px;
-	}
-
-	.header {
-		margin-bottom: 32px;
 	}
 
 }

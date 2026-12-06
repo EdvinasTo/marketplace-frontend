@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { CircularProgress } from '@mui/material'
 import { useParams } from 'react-router-dom'
-import BrandLogo from '../../components/BrandLogo/brand-logo'
 import Button from '../../components/Button/button'
 import type { CatalogItem, ProductDetails } from '../../service/products'
 import { fetchProductById } from '../../service/products'
@@ -66,9 +65,6 @@ function ProductPage() {
 
   return (
     <main className={styles.page}>
-      <header className={styles.header}>
-        <BrandLogo />
-      </header>
       <div className={styles.productLayout}>
         <section className={styles.productOverview}>
           <div className={styles.imageFrame}>

@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { CircularProgress } from '@mui/material'
 import { useParams } from 'react-router-dom'
-import BrandLogo from '../../components/BrandLogo/brand-logo'
 import PromotionContent from '../../components/PromotionContent/promotion-content'
 import { fetchPromotionById, type PromotionDetails } from '../../service/promotions'
 import { PROMOTION_PAGE_LOAD_ERROR } from './promotion-page.constants'
@@ -48,9 +47,6 @@ function PromotionPage() {
 
   return (
     <main className={styles.page}>
-      <header className={styles.header}>
-        <BrandLogo />
-      </header>
       <PromotionContent promotion={promotion} />
     </main>
   )

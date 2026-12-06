@@ -6,13 +6,6 @@
 	background: linear-gradient(180deg, #2d0e6e 0%, #4618ac 100%);
 }
 
-.header {
-	display: flex;
-	min-height: 52px;
-	align-items: center;
-	margin-bottom: clamp(36px, 7vh, 76px);
-}
-
 .productLayout {
 	display: grid;
 	grid-template-columns: minmax(0, 1.4fr) minmax(320px, 0.65fr);

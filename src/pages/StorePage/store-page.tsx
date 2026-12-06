@@ -3,7 +3,6 @@ import { CircularProgress, IconButton, Menu, MenuItem, Pagination } from '@mui/m
 import CloseIcon from '@mui/icons-material/Close'
 import SortIcon from '@mui/icons-material/Sort'
 import { useSearchParams } from 'react-router-dom'
-import BrandLogo from '../../components/BrandLogo/brand-logo'
 import ProductCard from '../../components/ProductCard/product-card'
 import StoreFilterDropdown from '../../components/StoreFilterDropdown/store-filter-dropdown'
 import { fetchCatalogs, type Catalogs } from '../../service/catalog'
@@ -91,7 +90,6 @@ function StorePage() {
   return (
     <main className={styles.page}>
       <header className={styles.header}>
-        <BrandLogo />
         <h1 className={styles.title}>Store</h1>
       </header>
 

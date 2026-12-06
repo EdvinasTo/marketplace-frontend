@@ -42,6 +42,11 @@ export function getCurrentUser() {
   return currentUser
 }
 
+export function logout() {
+  setAccessToken(null)
+  currentUser = null
+}
+
 export function getAuthErrorMessage(error: unknown, mode: AuthMode) {
   if (axios.isAxiosError<{ message?: string }>(error)) {
     if (error.response?.status === 409) {

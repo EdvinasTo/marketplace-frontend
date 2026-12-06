@@ -1,1 +1,1 @@
-export const BRAND_LOGO_ROUTE = '/login'
+export const BRAND_LOGO_ROUTE = '/'
