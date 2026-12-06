@@ -13,9 +13,14 @@ export interface Product {
   price: number
   discountedPrice: number
   discount?: number
+  categories?: CatalogItem[]
+  regions?: CatalogItem[]
+  platforms: CatalogItem[]
+}
+
+export interface ProductDetails extends Product {
   categories: CatalogItem[]
   regions: CatalogItem[]
-  platforms: CatalogItem[]
 }
 
 interface ProductPageResponse {
@@ -34,4 +39,9 @@ export async function fetchShowcaseProducts(kind: ProductShowcaseKind, signal?: 
     : { deals: true, limit: 5 }
   const { data } = await api.get<ProductPageResponse>('/products', { params, signal })
   return data.items
+}
+
+export async function fetchProductById(id: string, signal?: AbortSignal) {
+  const { data } = await api.get<ProductDetails>(`/products/${encodeURIComponent(id)}`, { signal })
+  return data
 }

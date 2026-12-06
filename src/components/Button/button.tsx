@@ -8,18 +8,35 @@ interface ButtonProps {
   type?: ButtonType
   variant?: ButtonVariant
   disabled?: boolean
+  className?: string
+  'aria-label'?: string
   onClick?: ButtonHTMLAttributes<HTMLButtonElement>['onClick']
 }
 
-function Button({ children, as = 'button', type, variant, disabled = false, onClick }: ButtonProps) {
-  const className = `${styles.button} ${styles[getButtonVariant(variant)]}`
+function Button({
+  children,
+  as = 'button',
+  type,
+  variant,
+  disabled = false,
+  className: customClassName,
+  'aria-label': ariaLabel,
+  onClick,
+}: ButtonProps) {
+  const className = `${styles.button} ${styles[getButtonVariant(variant)]} ${customClassName ?? ''}`
 
   if (as === 'span') {
-    return <span className={className}>{children}</span>
+    return <span className={className} aria-label={ariaLabel}>{children}</span>
   }
 
   return (
-    <button className={className} type={getButtonType(type)} disabled={disabled} onClick={onClick}>
+    <button
+      className={className}
+      type={getButtonType(type)}
+      disabled={disabled}
+      aria-label={ariaLabel}
+      onClick={onClick}
+    >
       {children}
     </button>
   )
