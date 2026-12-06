@@ -1,21 +1,40 @@
 .page {
-  display: grid;
-  min-height: 100vh;
-  min-height: 100svh;
-  place-content: center;
-  gap: 12px;
-  padding: 32px;
-  color: #fff;
-  text-align: center;
-  background: var(--page-background);
+	min-height: 100vh;
+	min-height: 100svh;
+	padding: 28px clamp(18px, 4vw, 64px) 56px;
+	color: #fff;
+	background: var(--page-background);
+}
+
+.header {
+	display: flex;
+	min-height: 52px;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+	margin-bottom: clamp(40px, 8vh, 84px);
+}
+
+.intro {
+	margin-bottom: 24px;
 }
 
 .title {
-  margin: 0;
-  font-size: clamp(32px, 6vw, 56px);
+	margin: 0;
+	font-size: clamp(28px, 4vw, 44px);
 }
 
 .message {
-  margin: 0;
-  color: var(--page-muted);
+	margin: 0;
+	color: var(--page-muted);
+	font-size: 14px;
+}
+
+@media (max-width: 640px) {
+	.page {
+		padding-top: 20px;
+	}
+	.header {
+		margin-bottom: 44px;
+	}
 }

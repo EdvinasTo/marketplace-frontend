@@ -1,0 +1,3 @@
+export const MAX_VISIBLE_PROMOTIONS = 4
+export const EXPANDED_PANEL_PERCENT = 58
+export const COLLAPSED_PANEL_PERCENT = 14
