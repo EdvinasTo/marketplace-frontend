@@ -5,20 +5,29 @@
 	justify-content: center;
 	margin-top: 6px;
 	padding: 0 22px;
-	border: 0;
-	color: var(--page-background);
+	border: 1px solid transparent;
 	font: inherit;
 	font-size: 14px;
 	font-weight: 800;
 	text-align: center;
 	text-decoration: none;
-	background: var(--action-color);
 	cursor: pointer;
 
 	&:focus-visible {
 		outline: 3px solid #fff;
 		outline-offset: 3px;
 	}
+}
+
+.primary {
+	color: var(--page-background);
+	background: var(--action-color);
+}
+
+.outline {
+	border-color: #fff;
+	color: #fff;
+	background: transparent;
 }
 
 .button:disabled {

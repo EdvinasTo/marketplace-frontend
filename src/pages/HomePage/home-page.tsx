@@ -3,6 +3,7 @@ import { getHomeMessage } from './home-page.logic'
 import styles from './home-page.module.scss'
 import BrandLogo from '../../components/BrandLogo/brand-logo'
 import PromotionBanner from '../../components/PromotionBanner/promotion-banner'
+import ProductSection from '../../components/ProductSection/product-section'
 
 function HomePage() {
   return (
@@ -15,6 +16,8 @@ function HomePage() {
         <h1 className={styles.title}>{HOME_PAGE_TITLE}</h1>
       </section>
       <PromotionBanner />
+      <ProductSection kind="popular" />
+      <ProductSection kind="deals" />
     </main>
   )
 }
