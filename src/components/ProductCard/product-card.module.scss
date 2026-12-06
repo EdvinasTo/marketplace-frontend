@@ -109,13 +109,13 @@
 	transition: transform 260ms ease;
 }
 
-.card:hover .details,
-.card:focus-within .details {
+.card:hover:not(.hoverDismissed) .details,
+.card:focus-within:not(.hoverDismissed) .details {
 	transform: translateY(-56px);
 }
 
-.card:hover .addToCart,
-.card:focus-within .addToCart {
+.card:hover:not(.hoverDismissed) .addToCart,
+.card:focus-within:not(.hoverDismissed) .addToCart {
 	transform: translateY(0);
 }
 

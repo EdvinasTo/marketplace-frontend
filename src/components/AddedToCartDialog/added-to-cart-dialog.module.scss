@@ -1,0 +1,65 @@
+.dialog {
+  display: flex;
+  width: min(100%, 440px);
+  min-width: min(440px, calc(100vw - 32px));
+  flex-direction: column;
+  align-items: center;
+  padding: 38px 32px 32px;
+  color: #fff;
+  background: #311178;
+  text-align: center;
+}
+
+.icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin-bottom: 16px;
+}
+
+.cartIcon {
+  width: 42px;
+  height: 42px;
+}
+
+.checkIcon {
+  width: 26px;
+  height: 26px;
+  color: #23c299;
+}
+
+.title {
+  margin: 0 0 8px;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.count {
+  margin: 0 0 24px;
+  color: rgb(255 255 255 / 78%);
+  font-size: 14px;
+}
+
+.actions {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  gap: 12px;
+
+  button {
+    flex: 1;
+    margin-top: 0;
+    padding: 0 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dialog {
+    padding: 32px 18px 22px;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+}

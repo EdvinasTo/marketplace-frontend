@@ -5,6 +5,7 @@ import PromotionPage from './pages/PromotionPage/promotion-page'
 import ProductPage from './pages/ProductPage/product-page'
 import StorePage from './pages/StorePage/store-page'
 import SiteHeader from './components/SiteHeader/site-header'
+import CartPage from './pages/CartPage/cart-page'
 
 export const router = createBrowserRouter([
   {
@@ -14,6 +15,7 @@ export const router = createBrowserRouter([
       { path: '/promotions/:id', element: <PromotionPage /> },
       { path: '/products/:id', element: <ProductPage /> },
       { path: '/store', element: <StorePage /> },
+      { path: '/cart', element: <CartPage /> },
     ],
   },
   { path: '/login', element: <AuthPage mode="login" /> },

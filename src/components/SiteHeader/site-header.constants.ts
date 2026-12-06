@@ -1,1 +1,1 @@
-export const SITE_HEADER_CART_COUNT = 0
+export const SITE_HEADER_CART_LABEL = 'Cart'

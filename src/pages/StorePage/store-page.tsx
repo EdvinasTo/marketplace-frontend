@@ -90,7 +90,7 @@ function StorePage() {
   return (
     <main className={styles.page}>
       <header className={styles.header}>
-        <h1 className={styles.title}>Store</h1>
+        <h1 className={styles.title}>{search || 'Store'}</h1>
       </header>
 
       <div className={styles.storeLayout}>

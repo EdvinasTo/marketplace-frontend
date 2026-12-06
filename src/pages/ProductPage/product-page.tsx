@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { CircularProgress } from '@mui/material'
 import { useParams } from 'react-router-dom'
 import Button from '../../components/Button/button'
+import { useCart } from '../../components/CartProvider/cart-provider'
 import type { CatalogItem, ProductDetails } from '../../service/products'
 import { fetchProductById } from '../../service/products'
 import { getProductOffer } from './product-page.logic'
@@ -28,6 +29,7 @@ function CatalogGroup({ title, items }: CatalogGroupProps) {
 }
 
 function ProductPage() {
+  const { addProduct } = useCart()
   const { id } = useParams()
   const [product, setProduct] = useState<ProductDetails | null>(null)
   const [isLoading, setIsLoading] = useState(true)
@@ -95,6 +97,7 @@ function ProductPage() {
               variant="outline"
               className={styles.cartButton}
               aria-label="Add to cart"
+              onClick={() => addProduct(product.id)}
             >
               <span>+</span>
               <ShoppingCartOutlined />

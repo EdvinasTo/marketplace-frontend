@@ -1,0 +1,89 @@
+.page {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 24px clamp(18px, 4vw, 64px) 56px;
+  color: #fff;
+  background: #4618ac;
+}
+
+.title {
+  max-width: 1680px;
+  margin: 0 auto 28px;
+  font-size: clamp(26px, 3vw, 38px);
+}
+
+.layout {
+  display: grid;
+  max-width: 1680px;
+  grid-template-columns: minmax(0, 1fr) minmax(270px, 340px);
+  align-items: start;
+  gap: 28px;
+  margin: 0 auto;
+}
+
+.items {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.checkout {
+  padding: 24px;
+  color: #fff;
+  background: #311178;
+}
+
+.checkoutTitle {
+  margin: 0 0 24px;
+  font-size: 20px;
+}
+
+.productCount,
+.total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 18px;
+  color: rgb(255 255 255 / 75%);
+  font-size: 14px;
+}
+
+.productCount span {
+  color: #fff;
+}
+
+.total {
+  padding-top: 18px;
+  border-top: 1px solid rgb(255 255 255 / 20%);
+}
+
+.total strong {
+  color: #fff;
+  font-size: 20px;
+}
+
+.checkoutButton {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.loading,
+.emptyState {
+  display: grid;
+  min-height: 280px;
+  place-items: center;
+  margin: 0 auto;
+  color: rgb(255 255 255 / 75%);
+}
+
+@media (max-width: 850px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .checkout {
+    grid-row: 1;
+  }
+}

@@ -5,12 +5,15 @@ import PersonIconOutlined from '@mui/icons-material/PersonOutlined'
 import { Link, Outlet, useNavigate } from 'react-router-dom'
 import BrandLogo from '../BrandLogo/brand-logo'
 import SearchBar from '../SearchBar/search-bar'
+import AddedToCartDialog from '../AddedToCartDialog/added-to-cart-dialog'
+import { useCart } from '../CartProvider/cart-provider'
 import { getCurrentUser, logout } from '../../service/auth'
-import { SITE_HEADER_CART_COUNT } from './site-header.constants'
+import { SITE_HEADER_CART_LABEL } from './site-header.constants'
 import styles from './site-header.module.scss'
 
 function SiteHeader() {
   const navigate = useNavigate()
+  const { productCount, isAddDialogOpen, closeAddedToCartDialog } = useCart()
   const [currentUser, setCurrentUser] = useState(getCurrentUser())
   const [profileAnchor, setProfileAnchor] = useState<HTMLElement | null>(null)
 
@@ -34,13 +37,11 @@ function SiteHeader() {
             <button
               className={styles.cartButton}
               type="button"
-              aria-label={`Cart, ${SITE_HEADER_CART_COUNT} products`}
-              onClick={() => {
-                if (!currentUser) navigate('/login')
-              }}
+              aria-label={`${SITE_HEADER_CART_LABEL}, ${productCount} products`}
+              onClick={() => navigate('/cart')}
             >
               <ShoppingCartOutlinedIcon />
-              <span className={styles.cartCount}>{SITE_HEADER_CART_COUNT}</span>
+              <span className={styles.cartCount}>{productCount}</span>
             </button>
 
             {currentUser ? (
@@ -79,6 +80,15 @@ function SiteHeader() {
         </div>
       </header>
       <Outlet />
+      <AddedToCartDialog
+        open={isAddDialogOpen}
+        cartCount={productCount}
+        onClose={closeAddedToCartDialog}
+        onViewCart={() => {
+          closeAddedToCartDialog()
+          navigate('/cart')
+        }}
+      />
     </>
   )
 }

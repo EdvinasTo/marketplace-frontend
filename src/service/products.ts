@@ -24,12 +24,23 @@ export interface ProductDetails extends Product {
   platforms: CatalogItem[]
 }
 
+export interface CartProduct {
+  id: string
+  imageUrl: string
+  discountedPrice: number
+  title: string
+}
+
 interface ProductPageResponse {
   items: Product[]
   page: number
   limit: number
   total: number
   totalPages: number
+}
+
+interface CartProductsResponse {
+  items: CartProduct[]
 }
 
 export interface ProductListQuery {
@@ -79,4 +90,13 @@ export async function fetchStoreProducts(query: ProductListQuery, signal?: Abort
 export async function fetchProductById(id: string, signal?: AbortSignal) {
   const { data } = await api.get<ProductDetails>(`/products/${encodeURIComponent(id)}`, { signal })
   return data
+}
+
+export async function fetchCartProducts(ids: string[], signal?: AbortSignal) {
+  if (ids.length === 0) return []
+
+  const params = new URLSearchParams()
+  ids.forEach((id) => params.append('ids', id))
+  const { data } = await api.get<CartProductsResponse>('/products/cart', { params, signal })
+  return data.items
 }
