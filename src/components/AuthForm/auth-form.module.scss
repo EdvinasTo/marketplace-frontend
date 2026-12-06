@@ -1,0 +1,37 @@
+.form {
+	display: grid;
+	gap: 18px;
+	width: 100%;
+}
+
+.submit {
+	min-height: 52px;
+	padding: 0 18px;
+	border: 0;
+	border-radius: 0;
+	color: var(--page-background);
+	background: var(--action-color);
+	font-weight: 750;
+	cursor: pointer;
+	transition:
+		filter 120ms ease,
+		transform 120ms ease;
+
+	&:hover:not(:disabled) {
+		filter: brightness(1.06);
+	}
+
+	&:active:not(:disabled) {
+		transform: translateY(1px);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--page-foreground);
+		outline-offset: 3px;
+	}
+
+	&:disabled {
+		cursor: wait;
+		opacity: 0.72;
+	}
+}

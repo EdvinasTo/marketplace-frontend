@@ -1,0 +1,21 @@
+.link {
+  display: inline-flex;
+  width: 136px;
+  align-items: center;
+  line-height: 0;
+
+  &:focus-visible {
+    outline: 2px solid var(--action-color);
+    outline-offset: 6px;
+  }
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 640px) {
+  .link { width: 112px; }
+}

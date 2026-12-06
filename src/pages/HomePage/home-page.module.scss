@@ -1,0 +1,21 @@
+.page {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  place-content: center;
+  gap: 12px;
+  padding: 32px;
+  color: #fff;
+  text-align: center;
+  background: var(--page-background);
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(32px, 6vw, 56px);
+}
+
+.message {
+  margin: 0;
+  color: var(--page-muted);
+}
