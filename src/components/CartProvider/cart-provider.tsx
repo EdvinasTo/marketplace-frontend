@@ -5,7 +5,7 @@ interface CartContextValue {
   productIds: string[]
   productCount: number
   quantities: Record<string, number>
-  addProduct: (productId: string) => void
+  addProduct: (productId: string, showDialog?: boolean) => void
   removeProduct: (productId: string) => void
   incrementProduct: (productId: string) => void
   decrementProduct: (productId: string) => void
@@ -32,11 +32,13 @@ export function CartProvider({ children }: CartProviderProps) {
   useEffect(() => writeCartProductIds(productIds), [productIds])
   useEffect(() => writeCartQuantities(quantities), [quantities])
 
-  const addProduct = useCallback((productId: string) => {
+  const addProduct = useCallback((productId: string, showDialog = true) => {
     setProductIds((current) => current.includes(productId) ? current : [...current, productId])
     setQuantities((current) => productId in current ? current : { ...current, [productId]: 1 })
-    setLastAddedProductId(productId)
-    setIsAddDialogOpen(true)
+    if (showDialog) {
+      setLastAddedProductId(productId)
+      setIsAddDialogOpen(true)
+    }
   }, [])
   const removeProduct = useCallback((productId: string) => {
     setProductIds((current) => current.filter((id) => id !== productId))

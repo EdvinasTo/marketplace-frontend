@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import { CircularProgress } from '@mui/material'
-import { useParams } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import Button from '../../components/Button/button'
 import { useCart } from '../../components/CartProvider/cart-provider'
+import CheckoutDialog from '../../components/CheckoutDialog/checkout-dialog'
+import { getCurrentUser } from '../../service/auth'
 import type { CatalogItem, ProductDetails } from '../../service/products'
 import { fetchProductById } from '../../service/products'
 import { getProductOffer } from './product-page.logic'
@@ -30,10 +32,22 @@ function CatalogGroup({ title, items }: CatalogGroupProps) {
 
 function ProductPage() {
   const { addProduct } = useCart()
+  const navigate = useNavigate()
   const { id } = useParams()
   const [product, setProduct] = useState<ProductDetails | null>(null)
   const [isLoading, setIsLoading] = useState(true)
   const [hasError, setHasError] = useState(false)
+  const [isAuthDialogOpen, setIsAuthDialogOpen] = useState(false)
+
+  const handlePurchase = () => {
+    if (!getCurrentUser()) {
+      setIsAuthDialogOpen(true)
+      return
+    }
+    if (!product) return
+    addProduct(product.id, false)
+    navigate('/cart')
+  }
 
   useEffect(() => {
     if (!id) return
@@ -92,7 +106,7 @@ function ProductPage() {
           )}
           <p className={styles.price}>{offer.currentPrice}</p>
           <div className={styles.actions}>
-            <Button className={styles.purchaseButton}>Purchase</Button>
+            <Button className={styles.purchaseButton} onClick={handlePurchase}>Purchase</Button>
             <Button
               variant="outline"
               className={styles.cartButton}
@@ -105,6 +119,11 @@ function ProductPage() {
           </div>
         </aside>
       </div>
+      <CheckoutDialog
+        open={isAuthDialogOpen}
+        mode="authentication-required"
+        onClose={() => setIsAuthDialogOpen(false)}
+      />
     </main>
   )
 }

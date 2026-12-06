@@ -1,0 +1,69 @@
+.content {
+  position: relative;
+  width: min(440px, calc(100vw - 40px));
+  padding: 36px;
+}
+
+.closeButton {
+  position: absolute !important;
+  top: 12px;
+  right: 12px;
+  color: #b5a3de !important;
+  transition: color 160ms ease, background-color 160ms ease !important;
+}
+
+.closeButton:hover {
+  color: #fff !important;
+  background-color: rgb(255 255 255 / 10%) !important;
+}
+
+.paymentIcon {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  margin-bottom: 18px;
+  color: #2d0e6e;
+  background: #fad318;
+  font-size: 28px;
+}
+
+.paymentIcon svg {
+  font-size: 28px;
+}
+
+.title {
+  margin: 0 32px 10px 0;
+  font-size: 26px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.message {
+  margin: 0 0 28px;
+  color: #b5a3de;
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.actions > button,
+.actions > span {
+  width: 100%;
+  margin-top: 0;
+}
+
+.linkButton a {
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (max-width: 480px) {
+  .content {
+    padding: 28px 24px;
+  }
+}
