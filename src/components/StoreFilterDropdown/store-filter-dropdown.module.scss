@@ -1,0 +1,54 @@
+.group {
+  min-width: 0;
+  margin-bottom: 12px;
+}
+
+.heading {
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.label {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.toggle {
+  color: #fff !important;
+}
+
+.arrow {
+  transition: transform 180ms ease;
+}
+
+.arrowOpen {
+  transform: rotate(180deg);
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+}
+
+.option {
+  display: flex;
+  min-height: 34px;
+  align-items: center;
+  color: rgb(255 255 255 / 84%);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.option > span:last-child {
+  padding-right: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow {
+    transition-duration: 0.01ms;
+  }
+}

@@ -15,12 +15,13 @@ export interface Product {
   discount?: number
   categories?: CatalogItem[]
   regions?: CatalogItem[]
-  platforms: CatalogItem[]
+  platforms?: CatalogItem[]
 }
 
 export interface ProductDetails extends Product {
   categories: CatalogItem[]
   regions: CatalogItem[]
+  platforms: CatalogItem[]
 }
 
 interface ProductPageResponse {
@@ -31,6 +32,16 @@ interface ProductPageResponse {
   totalPages: number
 }
 
+export interface ProductListQuery {
+  page: number
+  search?: string
+  categories: string[]
+  regions: string[]
+  platforms: string[]
+  sort: 'name' | 'price' | 'buyCount'
+  direction: 'asc' | 'desc'
+}
+
 export type ProductShowcaseKind = 'popular' | 'deals'
 
 export async function fetchShowcaseProducts(kind: ProductShowcaseKind, signal?: AbortSignal) {
@@ -39,6 +50,22 @@ export async function fetchShowcaseProducts(kind: ProductShowcaseKind, signal?: 
     : { deals: true, limit: 5 }
   const { data } = await api.get<ProductPageResponse>('/products', { params, signal })
   return data.items
+}
+
+export async function fetchStoreProducts(query: ProductListQuery, signal?: AbortSignal) {
+  const params = new URLSearchParams({
+    page: String(query.page),
+    limit: '20',
+    sort: query.sort,
+    direction: query.direction,
+  })
+  if (query.search) params.set('search', query.search)
+  query.categories.forEach((id) => params.append('categories', id))
+  query.regions.forEach((id) => params.append('regions', id))
+  query.platforms.forEach((id) => params.append('platforms', id))
+
+  const { data } = await api.get<ProductPageResponse>('/products', { params, signal })
+  return data
 }
 
 export async function fetchProductById(id: string, signal?: AbortSignal) {

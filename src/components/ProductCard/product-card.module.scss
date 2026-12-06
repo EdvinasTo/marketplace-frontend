@@ -58,11 +58,14 @@
 }
 
 .regions {
-	min-height: 1.2em;
+  height: 1.4em;
 	margin: 0 0 5px;
-	color: rgb(255 255 255 / 70%);
+  overflow: hidden;
+  color: rgb(35, 194, 153);
 	font-size: 11px;
 	line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .originalPriceRow {
@@ -90,10 +93,6 @@
 	font-size: 21px;
 	font-weight: 800;
 	line-height: 1.2;
-}
-
-.salePrice {
-	margin-top: 3px;
 }
 
 .addToCart {

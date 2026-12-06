@@ -1,0 +1,172 @@
+.page {
+	min-height: 100vh;
+	min-height: 100svh;
+	padding: 24px clamp(18px, 4vw, 64px) 56px;
+	color: #fff;
+	background: #4618ac;
+}
+
+.header {
+	display: flex;
+	min-height: 54px;
+	align-items: center;
+	gap: 32px;
+	margin-bottom: 36px;
+}
+
+.title {
+	margin: 0;
+	font-size: clamp(26px, 3vw, 38px);
+}
+
+.storeLayout {
+	display: grid;
+	grid-template-columns: 220px minmax(0, 1fr);
+	gap: 30px;
+	max-width: 1680px;
+	margin: 0 auto;
+}
+
+.sidebar {
+	min-width: 0;
+  align-self: start;
+  padding: 8px 10px;
+	background: #5825cc;
+}
+
+.filtersTitle {
+	margin: 0 0 18px;
+	font-size: 19px;
+}
+
+.catalogError {
+	color: #ffb4b4;
+	font-size: 12px;
+}
+
+.results {
+	min-width: 0;
+}
+
+.activeFilters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 14px;
+}
+
+.filterChip {
+	display: inline-flex;
+	min-height: 34px;
+	align-items: center;
+	gap: 3px;
+	padding: 2px 4px 2px 11px;
+	border: 1px solid rgb(255 255 255 / 42%);
+	color: #fff;
+	font-size: 12px;
+}
+
+.filterChip button {
+	color: #fff;
+}
+
+.toolbar {
+	display: flex;
+	min-height: 44px;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	margin-bottom: 14px;
+}
+
+.count {
+	margin: 0;
+	color: var(--page-muted);
+	font-size: 13px;
+}
+
+.sortControl {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+}
+
+.sortButton {
+	color: #fff !important;
+}
+
+.sortLabel {
+	font-size: 13px;
+}
+
+.products {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 18px;
+}
+
+.loading {
+	display: grid;
+	min-height: 450px;
+	place-items: center;
+}
+
+.message {
+	display: grid;
+	min-height: 260px;
+	place-items: center;
+	color: var(--page-muted);
+}
+
+.pagination {
+	display: flex;
+	justify-content: center;
+	margin-top: 30px;
+}
+
+@media (max-width: 1100px) {
+	.storeLayout {
+		grid-template-columns: 190px minmax(0, 1fr);
+		gap: 20px;
+	}
+
+	.products {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 720px) {
+	.header {
+		margin-bottom: 24px;
+	}
+
+	.storeLayout {
+		grid-template-columns: 1fr;
+	}
+
+	.sidebar {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 12px;
+	}
+
+	.filtersTitle,
+	.catalogError {
+		grid-column: 1 / -1;
+	}
+
+	.products {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 12px;
+	}
+}
+
+@media (max-width: 420px) {
+	.sidebar {
+		grid-template-columns: 1fr;
+	}
+
+	.products {
+		grid-template-columns: 1fr;
+	}
+}

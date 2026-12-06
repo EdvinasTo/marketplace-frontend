@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { CircularProgress } from '@mui/material'
 import Button from '../Button/button'
 import ProductCard from '../ProductCard/product-card'
@@ -16,6 +17,7 @@ interface ProductSectionProps {
 }
 
 function ProductSection({ kind }: ProductSectionProps) {
+  const navigate = useNavigate()
   const [products, setProducts] = useState<Product[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [hasError, setHasError] = useState(false)
@@ -54,7 +56,7 @@ function ProductSection({ kind }: ProductSectionProps) {
       )}
       {!isLoading && !hasError && products.length > 0 && (
         <div className={styles.footer}>
-          <Button variant="outline">Check everything</Button>
+          <Button variant="outline" onClick={() => navigate('/store')}>Check everything</Button>
         </div>
       )}
     </section>

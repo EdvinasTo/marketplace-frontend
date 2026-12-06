@@ -18,14 +18,16 @@ function ProductCard({ product }: ProductCardProps) {
         <img className={styles.image} src={product.imageUrl} alt={product.name} />
         <div className={styles.details}>
           <h3 className={styles.title}>{product.name}</h3>
-          {regionNames && <p className={styles.regions}>{regionNames}</p>}
-          {discounted && (
-            <div className={styles.originalPriceRow}>
-              <span className={styles.originalPrice}>{formatProductPrice(product.price)}</span>
-              <span className={styles.discount}>-{product.discount}%</span>
-            </div>
-          )}
-          <p className={`${styles.price} ${discounted ? styles.salePrice : ''}`}>
+          <p className={styles.regions}>{regionNames || '\u00a0'}</p>
+          <div className={styles.originalPriceRow} aria-hidden={!discounted}>
+            {discounted && (
+              <>
+                <span className={styles.originalPrice}>{formatProductPrice(product.price)}</span>
+                <span className={styles.discount}>-{product.discount}%</span>
+              </>
+            )}
+          </div>
+          <p className={styles.price}>
             {formatProductPrice(discounted ? product.discountedPrice : product.price)}
           </p>
         </div>

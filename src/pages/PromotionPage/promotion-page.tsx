@@ -2,10 +2,9 @@ import { useEffect, useState } from 'react'
 import { CircularProgress } from '@mui/material'
 import { useParams } from 'react-router-dom'
 import BrandLogo from '../../components/BrandLogo/brand-logo'
-import Button from '../../components/Button/button'
+import PromotionContent from '../../components/PromotionContent/promotion-content'
 import { fetchPromotionById, type PromotionDetails } from '../../service/promotions'
 import { PROMOTION_PAGE_LOAD_ERROR } from './promotion-page.constants'
-import { getPromotionOfferText } from './promotion-page.logic'
 import styles from './promotion-page.module.scss'
 
 function PromotionPage() {
@@ -47,30 +46,12 @@ function PromotionPage() {
     )
   }
 
-  const offerText = getPromotionOfferText(promotion.discount, promotion.discountCode)
-
   return (
     <main className={styles.page}>
       <header className={styles.header}>
         <BrandLogo />
       </header>
-      <article className={styles.promotion}>
-        <section className={styles.content}>
-          <div className={styles.copy}>
-            <h1 className={styles.title}>{promotion.title}</h1>
-            <p className={styles.subtitle}>{promotion.subtitle}</p>
-            <p className={styles.description}>{promotion.description}</p>
-            {promotion.additionalDescription && (
-              <p className={styles.additionalDescription}>{promotion.additionalDescription}</p>
-            )}
-            {offerText && <p className={styles.offer}>{offerText}</p>}
-          </div>
-          <Button disabled>{promotion.buttonText}</Button>
-        </section>
-        <div className={styles.imageFrame}>
-          <img className={styles.image} src={promotion.imageUrl} alt={promotion.title} />
-        </div>
-      </article>
+      <PromotionContent promotion={promotion} />
     </main>
   )
 }
