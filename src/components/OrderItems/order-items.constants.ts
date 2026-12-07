@@ -1,0 +1,6 @@
+export const ORDER_ITEMS_TITLE = 'Items'
+export const ORDER_ITEMS_EMPTY = 'No items in this order.'
+export const ORDER_ITEMS_QUANTITY_LABEL = 'Quantity'
+export const ORDER_ITEMS_UNIT_PRICE_LABEL = 'Unit price'
+export const ORDER_ITEMS_KEYS_LABEL = 'Digital keys'
+export const ORDER_ITEMS_KEYS_EMPTY = 'Not assigned'

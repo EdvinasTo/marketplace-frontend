@@ -1,5 +1,6 @@
 import type { ProductDetails } from '../../service/products'
-import { formatProductPrice, hasProductDiscount } from '../../components/ProductCard/product-card.logic'
+import { hasProductDiscount } from '../../components/ProductCard/product-card.logic'
+import { formatProductPrice } from '../../utils/format-product-price'
 
 export function getProductOffer(product: ProductDetails) {
   return {

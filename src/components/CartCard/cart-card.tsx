@@ -4,7 +4,7 @@ import Remove from '@mui/icons-material/Remove'
 import Add from '@mui/icons-material/Add'
 import type { CartProduct } from '../../service/products'
 import { CART_CARD_DECREASE_LABEL, CART_CARD_INCREASE_LABEL, CART_CARD_REMOVE_LABEL } from './cart-card.constants'
-import { formatProductPrice } from './cart-card.logic'
+import { formatProductPrice } from '../../utils/format-product-price'
 import styles from './cart-card.module.scss'
 
 interface CartCardProps {

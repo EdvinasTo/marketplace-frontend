@@ -3,7 +3,8 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Button from '../Button/button'
 import { useCart } from '../CartProvider/cart-provider'
-import { formatProductPrice, hasProductDiscount } from './product-card.logic'
+import { hasProductDiscount } from './product-card.logic'
+import { formatProductPrice } from '../../utils/format-product-price'
 import styles from './product-card.module.scss'
 
 interface ProductCardProps {

@@ -1,0 +1,39 @@
+.tableWrap {
+  overflow-x: auto;
+  background: #311178;
+}
+
+.table {
+  min-width: 620px;
+}
+
+.headCell {
+  color: #b5a3de !important;
+  border-bottom-color: rgb(255 255 255 / 18%) !important;
+  font-weight: 700 !important;
+}
+
+.cell {
+  color: #fff !important;
+  border-bottom-color: rgb(255 255 255 / 12%) !important;
+}
+
+.status {
+  display: inline-flex;
+  min-width: 96px;
+  justify-content: center;
+  padding: 5px 10px;
+  color: #fad318;
+  background: rgb(250 211 24 / 12%);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.actionCell {
+  width: 72px;
+  text-align: right !important;
+}
+
+.actionButton {
+  color: #fff !important;
+}

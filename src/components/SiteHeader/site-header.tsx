@@ -64,7 +64,10 @@ function SiteHeader() {
                     <strong>{currentUser.display_name}</strong>
                     <span>{currentUser.email}</span>
                   </div>
-                  <MenuItem onClick={() => setProfileAnchor(null)}>Orders</MenuItem>
+                  <MenuItem onClick={() => {
+                    setProfileAnchor(null)
+                    navigate('/orders')
+                  }}>Orders</MenuItem>
                   <MenuItem onClick={handleLogout}>Logout</MenuItem>
                 </Menu>
               </>

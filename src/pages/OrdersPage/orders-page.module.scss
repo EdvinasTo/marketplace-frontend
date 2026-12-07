@@ -1,0 +1,28 @@
+.page {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 28px clamp(18px, 4vw, 64px) 56px;
+  color: #fff;
+  background: #4618ac;
+}
+
+.content {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.title {
+  margin: 0 0 28px;
+  font-size: clamp(26px, 3vw, 38px);
+}
+
+.state {
+  display: grid;
+  min-height: 280px;
+  place-items: center;
+  color: rgb(255 255 255 / 75%);
+}
+
+.error {
+  color: #ffb4ab;
+}

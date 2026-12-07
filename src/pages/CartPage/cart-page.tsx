@@ -13,7 +13,8 @@ import {
   CART_PAGE_LOAD_ERROR,
   CART_PAGE_TITLE,
 } from './cart-page.constants'
-import { formatProductPrice, getCartTotal } from './cart-page.logic'
+import { getCartTotal } from './cart-page.logic'
+import { formatProductPrice } from '../../utils/format-product-price'
 import styles from './cart-page.module.scss'
 
 function CartPage() {

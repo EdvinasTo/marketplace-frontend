@@ -1,4 +1,3 @@
-import { formatProductPrice } from '../../components/ProductCard/product-card.logic'
 import type { CartProduct } from '../../service/products'
 
 export function getCartTotal(products: CartProduct[], quantities: Record<string, number>) {
@@ -8,5 +7,3 @@ export function getCartTotal(products: CartProduct[], quantities: Record<string,
   )
   return totalCents / 100
 }
-
-export { formatProductPrice }
