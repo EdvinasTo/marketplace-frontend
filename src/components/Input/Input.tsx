@@ -1,5 +1,5 @@
 import type { UseFormRegisterReturn } from 'react-hook-form'
-import styles from './input.module.scss'
+import styles from './Input.module.scss'
 
 interface InputProps {
   id: string
