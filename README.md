@@ -17,10 +17,10 @@ npm ci
 cp .env.example .env
 ```
 
-Set `VITE_API_BASE_URL` in `.env` to the backend API base URL. For a local backend using the default setup, use:
+Set `API_BASE_URL` in `.env` to the backend API base URL. For a local backend using the default setup, use:
 
 ```dotenv
-VITE_API_BASE_URL=http://localhost:8080/api/v1
+API_BASE_URL=http://localhost:8080/api/v1
 ```
 
 Then start Vite:
@@ -39,9 +39,9 @@ Copy-Item .env.example .env
 
 ## Environment variables
 
-| Variable | Required | Description | Where to get it |
-| --- | --- | --- | --- |
-| `VITE_API_BASE_URL` | Yes | Base URL for the backend API, including `/api/v1`. | Use the backend URL from your deployment. For local development, `http://localhost:8080/api/v1`. |
+| Variable       | Required | Description                                        | Where to get it                                                                                  |
+| -------------- | -------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `API_BASE_URL` | Yes      | Base URL for the backend API, including `/api/v1`. | Use the backend URL from your deployment. For local development, `http://localhost:8080/api/v1`. |
 
 `VITE_` variables are embedded into the browser build; do not put secrets in them.
 
