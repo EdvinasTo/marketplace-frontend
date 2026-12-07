@@ -1,5 +1,5 @@
 import axios from 'axios'
-import api, { setAccessToken } from './api'
+import api, { getStoredAccessToken, setAccessToken } from './api'
 
 export type AuthMode = 'login' | 'register'
 
@@ -20,6 +20,32 @@ export interface CurrentUser {
 }
 
 let currentUser: CurrentUser | null = null
+let authInitialization: Promise<CurrentUser | null> | null = null
+
+export function initializeAuth() {
+	if (currentUser) return Promise.resolve(currentUser)
+	if (authInitialization) return authInitialization
+
+	const token = getStoredAccessToken()
+	if (!token) return Promise.resolve(null)
+
+	setAccessToken(token)
+	authInitialization = api.get<CurrentUser>('/auth/me')
+		.then(({ data }) => {
+			currentUser = data
+			return currentUser
+		})
+		.catch(() => {
+			setAccessToken(null)
+			currentUser = null
+			return null
+		})
+		.finally(() => {
+			authInitialization = null
+		})
+
+	return authInitialization
+}
 
 export async function authenticate(mode: AuthMode, credentials: AuthCredentials) {
   const endpoint = mode === 'login' ? '/auth/login' : '/auth/register'

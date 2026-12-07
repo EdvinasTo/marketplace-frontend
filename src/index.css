@@ -37,6 +37,14 @@ body,
 	margin: 0;
 }
 
+.app-loading {
+	display: grid;
+	min-height: 100vh;
+	min-height: 100svh;
+	place-items: center;
+	background: var(--page-background);
+}
+
 body {
 	min-height: 100vh;
 	min-height: 100svh;
